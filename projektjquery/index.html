@@ -10,6 +10,7 @@
     <script>
        
         $(function(){
+            //tablice z danymi produktow w koszyku, index jako id produktu
             let nazwy = [];
             let ceny = [];
             let ilosci = [];
@@ -36,7 +37,7 @@
 
                 pokazKoszyk();
             });
-
+            //obsluga przyciskow i data nr jako id produktu
             $("#lista").on("click", ".plus", function(){
                 let nr = $(this).data("nr");
                 ilosci[nr]++;
@@ -48,8 +49,7 @@
                 if (ilosci[nr] > 0) {
                     ilosci[nr]--;
                 }
-                pokazKoszyk();
-               
+                pokazKoszyk();              
             });
 
             $("#lista").on("click", ".usun", function(){
@@ -57,7 +57,7 @@
                 ilosci[nr] = 0;
                 pokazKoszyk();
             });
-
+            //walidacja rabatu
             $("#uzyj").click(function(){
                 let wpisany = $("#kod").val();
 
@@ -71,7 +71,7 @@
 
                 policzSume();
             });
-
+            //wyswietlanie produktow w koszyku i ich ilosci
             function pokazKoszyk() {
                 $("#lista").html("");
 
@@ -93,7 +93,7 @@
                 }
                 policzSume();
             }
-
+            //liczenie sumy koszyka plus rabatu 
             function policzSume() {
                 let suma = 0;
                 let sztuki = 0;
@@ -142,7 +142,7 @@
                 $("#wysylka").text(wysylka + " zł");
                 $("#razem").text((poRabacie + wysylka) + " zł");
             }
-
+            //podsumowanie jako alert i czyszczenie koszyka
             $("#zamow").click(function(){
                 let podsumowanie = "Zamówienie złożone!\nProdukty: " + $("#suma").text() + "\nDostawa: " + $("#wysylka").text() + "\nDo zapłaty: " + $("#razem").text();
                 alert(podsumowanie);
